@@ -14,14 +14,24 @@ const NavigationBar = () => {
   };
 
   return (
-    <Navbar bg="dark" variant="dark" expand="lg">
+    <Navbar bg="dark" variant="dark" expand="lg" sticky="top">
       <Container>
-        <Navbar.Brand as={Link} to="/">MovieStream</Navbar.Brand>
+        <Navbar.Brand as={Link} to="/">
+          <img
+            src="/logo192.png"
+            width="30"
+            height="30"
+            className="d-inline-block align-top me-2"
+            alt="MovieStream Logo"
+          />
+          MovieStream
+        </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto">
             <Nav.Link as={Link} to="/">Home</Nav.Link>
             <Nav.Link as={Link} to="/add-movie">Add Movie</Nav.Link>
+            <Nav.Link as={Link} to="/about">About</Nav.Link>
           </Nav>
           <Form className="d-flex" onSubmit={handleSearch}>
             <FormControl
