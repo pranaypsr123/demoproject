@@ -10,7 +10,7 @@ const About = () => {
           <Card>
             <Card.Body>
               <Card.Text>
-                Welcome to MovieStream, your premier destination for streaming the latest 
+                Welcome to ChillFlix, your premier destination for streaming the latest 
                 and greatest movies from around the world. Our platform offers a vast 
                 collection of films across multiple genres, ensuring there's something 
                 for everyone.
@@ -34,9 +34,9 @@ const About = () => {
               
               <h4 className="mt-4">Contact Us</h4>
               <Card.Text>
-                Email: support@moviestream.com<br />
-                Phone: +1 (555) 123-4567<br />
-                Address: 123 Movie Lane, Hollywood, CA 90210
+                Email: pranaypsr123@gmail.com<br />
+                Phone: +91 8187850277<br />
+                Address: 123 Movie Lane, Hollywood, CA 500005
               </Card.Text>
             </Card.Body>
           </Card>
