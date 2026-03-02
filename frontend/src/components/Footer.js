@@ -7,7 +7,7 @@ const Footer = () => {
       <Container>
         <Row>
           <Col md={4}>
-            <h5>MovieStream</h5>
+            <h5>ChillFlix</h5>
             <p>Your ultimate destination for streaming the latest movies online.</p>
           </Col>
           <Col md={4}>
@@ -31,7 +31,7 @@ const Footer = () => {
         </Row>
         <hr className="bg-light" />
         <p className="text-center mb-0">
-          &copy; {new Date().getFullYear()} MovieStream. All rights reserved.
+          &copy; {new Date().getFullYear()} ChillFlix. All rights reserved.
         </p>
       </Container>
     </footer>
