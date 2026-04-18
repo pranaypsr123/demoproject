@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Row, Col, Card, Button, Form } from 'react-bootstrap';
+import { Container, Row, Col, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
-import { Link } from 'react-router-dom';
+import AnimatedMovieCard from '../components/AnimatedMovieCard';
+import HeroSection from '../components/HeroSection';
+import SimpleThreeBackground from '../components/SimpleThreeBackground';
 
 const Home = () => {
   const [movies, setMovies] = useState([]);
@@ -33,60 +35,81 @@ const Home = () => {
     }
   };
 
-  const genres = ['All', 'Action', 'Comedy', 'Drama', 'Sci-Fi', 'Horror'];
+  const genres = ['All', 'Action', 'Comedy', 'Drama', 'Sci-Fi', 'Horror', 'Thriller', 'Romance'];
 
   const filteredMovies = selectedGenre === 'All' 
     ? movies 
     : movies.filter(movie => movie.genre === selectedGenre);
 
   if (loading) {
-    return <div className="text-center">Loading...</div>;
+    return (
+      <div style={{ 
+        display: 'flex', 
+        justifyContent: 'center', 
+        alignItems: 'center', 
+        height: '100vh',
+        background: 'linear-gradient(135deg, #0a0a2a 0%, #1a1a3a 100%)'
+      }}>
+        <div className="text-center">
+          <div className="spinner-border text-primary" role="status" style={{ width: '3rem', height: '3rem' }}>
+            <span className="visually-hidden">Loading...</span>
+          </div>
+          <p className="text-white mt-3">Loading amazing movies...</p>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div>
-      <h1 className="mb-4">Movies</h1>
+    <div style={{ position: 'relative', background: '#0a0a2a', minHeight: '100vh' }}>
+      <SimpleThreeBackground />
+      <HeroSection />
       
-      <Form.Group className="mb-4">
-        <Form.Label>Filter by Genre:</Form.Label>
-        <Form.Select 
-          value={selectedGenre} 
-          onChange={(e) => setSelectedGenre(e.target.value)}
-        >
-          {genres.map(genre => (
-            <option key={genre} value={genre}>{genre}</option>
+      <Container style={{ position: 'relative', zIndex: 2, marginTop: '-50px' }}>
+        <div>
+          <Row className="mb-5">
+            <Col md={6}>
+              <h2 style={{ color: '#fff', fontSize: '2rem', fontWeight: 'bold' }}>
+                Latest Movies
+              </h2>
+              <p style={{ color: '#aaa' }}>Discover the newest additions to our collection</p>
+            </Col>
+            <Col md={6}>
+              <Form.Group>
+                <Form.Label style={{ color: '#fff' }}>Filter by Genre:</Form.Label>
+                <Form.Select 
+                  value={selectedGenre} 
+                  onChange={(e) => setSelectedGenre(e.target.value)}
+                  style={{
+                    background: 'rgba(30,30,50,0.9)',
+                    border: '1px solid rgba(255,255,255,0.1)',
+                    color: '#fff',
+                    borderRadius: '10px'
+                  }}
+                >
+                  {genres.map(genre => (
+                    <option key={genre} value={genre}>{genre}</option>
+                  ))}
+                </Form.Select>
+              </Form.Group>
+            </Col>
+          </Row>
+        </div>
+
+        <Row>
+          {filteredMovies.map((movie, index) => (
+            <Col key={movie._id} lg={3} md={4} sm={6} className="mb-4">
+              <AnimatedMovieCard movie={movie} index={index} />
+            </Col>
           ))}
-        </Form.Select>
-      </Form.Group>
+        </Row>
 
-      <Row>
-        {filteredMovies.map(movie => (
-          <Col key={movie._id} md={3} className="mb-4">
-            <Card>
-              <Card.Img 
-                variant="top" 
-                src={movie.thumbnailUrl || 'https://via.placeholder.com/300x450'} 
-                style={{ height: '200px', objectFit: 'cover' }}
-              />
-              <Card.Body>
-                <Card.Title>{movie.title}</Card.Title>
-                <Card.Text>
-                  <small className="text-muted">{movie.genre} • {movie.releaseYear}</small>
-                  <br />
-                  <small>Rating: {movie.rating}/10</small>
-                </Card.Text>
-                <Link to={`/movie/${movie._id}`}>
-                  <Button variant="primary" size="sm">Watch Now</Button>
-                </Link>
-              </Card.Body>
-            </Card>
-          </Col>
-        ))}
-      </Row>
-
-      {filteredMovies.length === 0 && (
-        <div className="text-center">No movies found</div>
-      )}
+        {filteredMovies.length === 0 && (
+          <Alert variant="info" style={{ background: 'rgba(30,30,50,0.9)', border: 'none', color: '#fff' }}>
+            No movies found in this genre. Check back soon for new releases!
+          </Alert>
+        )}
+      </Container>
     </div>
   );
 };

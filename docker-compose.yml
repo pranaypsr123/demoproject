@@ -3,7 +3,7 @@ version: '3.8'
 services:
   # MongoDB Database
   mongodb:
-    image: mongo:latest
+    image: mongo:4.4
     container_name: movie-db
     restart: always
     ports:
@@ -11,14 +11,15 @@ services:
     environment:
       MONGO_INITDB_DATABASE: movieDB
     volumes:
-      - ./database/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
       - mongodb_data:/data/db
     networks:
       - movie-network
 
   # Backend API
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: movie-backend
     restart: always
     ports:
@@ -26,17 +27,21 @@ services:
     environment:
       MONGODB_URI: mongodb://mongodb:27017/movieDB
       PORT: 5000
+      JWT_SECRET: your-super-secret-jwt-key
     depends_on:
       - mongodb
     volumes:
       - ./backend:/app
       - /app/node_modules
+      - backend_uploads:/app/uploads
     networks:
       - movie-network
 
   # Frontend React App
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
     container_name: movie-frontend
     restart: always
     ports:
@@ -53,6 +58,7 @@ services:
 
 volumes:
   mongodb_data:
+  backend_uploads:
 
 networks:
   movie-network:
